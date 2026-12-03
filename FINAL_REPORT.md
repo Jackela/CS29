@@ -1,5 +1,7 @@
 # Final Report: Adaptive Hybrid Random Algorithm for the Ski Rental Problem
 
+> Historical report. Its simulations and proposed bounds describe earlier implementations. The legacy adaptive rule has an unbounded worst-case ratio. See the [counterexample](docs/legacy-analysis.md) and the [current project results](README.md).
+
 ## Abstract
 
 This report presents a detailed analysis of the Adaptive Hybrid Random Algorithm (HybridRandomAlg) designed to address the two-level ski rental problem. We formalize the algorithm's decision logic, including its adaptive parameter and guard mechanisms. A specific theoretical analysis is conducted for a scenario where combined purchase is optimal, deriving cost functions and exploring competitive ratios using potential function methods. While empirical simulations demonstrate the algorithm's robust performance (e.g., a competitive ratio of approximately 1.1334 in the "combined purchase is optimal" scenario), significant challenges in providing a general theoretical competitive ratio proof are identified, particularly concerning the `ceil` function's complexity, multi-layered decision interactions, and the implications of zero optimal offline costs. For the specific scenario analyzed, a theoretical lower bound for the competitive ratio of $c \ge 0.96$ is derived under simplified assumptions. The report concludes by outlining future research directions to overcome these theoretical hurdles and extend the algorithm's applicability.

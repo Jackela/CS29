@@ -1,5 +1,7 @@
 # Comprehensive Documentation: CS29 Ski Rental Algorithm Enhancement Project
 
+> Historical report. Its simulations and proposed bounds describe earlier implementations. The legacy adaptive rule has an unbounded worst-case ratio. See the [counterexample](docs/legacy-analysis.md) and the [current project results](README.md).
+
 ## Table of Contents
 1. [Executive Summary](#executive-summary)
 2. [Project Overview](#project-overview)

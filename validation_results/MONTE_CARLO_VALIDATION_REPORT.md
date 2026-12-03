@@ -1,5 +1,7 @@
 # Monte Carlo Validation Report: Enhanced Ski Rental Algorithms
 
+> Historical report. Its simulations and proposed bounds describe earlier implementations. The legacy adaptive rule has an unbounded worst-case ratio. See the [counterexample](../docs/legacy-analysis.md) and the [current project results](../README.md).
+
 ## Executive Summary
 
 This report presents rigorous Monte Carlo validation results for enhanced ski rental algorithms developed through systematic improvement methodology. The validation encompasses 9 algorithm-scenario combinations with 10,000 simulations each.

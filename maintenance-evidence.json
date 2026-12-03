@@ -1,4 +1,5 @@
 {
+  "scope": "Historical maintenance evidence for PR #1, before the subsequent competitive analysis",
   "baseline_sha": "b0cc06e0a50ab69ce51115e23e2134ce32e30f95",
   "baseline_original_suite": {
     "tests": 7,
