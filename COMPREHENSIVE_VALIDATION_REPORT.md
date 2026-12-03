@@ -1,6 +1,6 @@
 # Comprehensive Validation Report: Enhanced Ski Rental Algorithm
 
-> **Status: incomplete historical draft.** The original report ends at section 2.1. The protocol and conclusions below are historical claims, not a completed validation record. No general competitive-ratio proof has been established. Current bounded implementation checks and remaining assumptions are described in [MAINTENANCE.md](MAINTENANCE.md).
+> **Status: incomplete historical draft.** The original report ends at section 2.1. The protocol and conclusions below are historical claims, not a completed validation record. The original adaptive rule has an [unbounded expected ratio](docs/legacy-analysis.md). See the [current project results](README.md) and [reproduction instructions](MAINTENANCE.md).
 
 ## Executive Summary
 

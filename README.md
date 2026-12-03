@@ -1,28 +1,25 @@
-# Project: Adaptive Hybrid Random Algorithm for Ski Rental Problem
+# Two-level ski rental
 
-This project explores an adaptive hybrid random algorithm designed to address the two-level ski rental problem. While our empirical investigations suggest promising performance, we acknowledge that a comprehensive theoretical understanding, particularly regarding a general competitive ratio, remains an ongoing challenge.
+The [CS29 project brief](CS29.pdf) asks how to serve requests as they arrive when the choices are to rent an item, buy it for life, or buy the entire bundle. Each rental costs one unit. Performance is measured against the cheapest strategy that knows the complete request sequence.
 
-## Maintenance and evidence
+## What happened to the original adaptive algorithm?
 
-AI assists maintenance of this research repository. Markdown is the editable record. Run `python3 scripts/verify_research.py` for offline implementation checks; see [MAINTENANCE.md](MAINTENANCE.md) for their scope and unresolved assumptions. The general proof remains incomplete, and historical simulation artifacts have not been refreshed after the implementation repairs.
+The original `AdaptiveHybridRandomAlgorithm` can use future demand when choosing its first purchase and then rent the other item indefinitely. Its worst-case expected cost divided by the offline optimum is unbounded, even with fixed prices and a discounted bundle. With prices 2 and 6 and a bundle price of 7, the offline cost stays at 7 while the algorithm's expected cost grows linearly in the second item's duration. The derivation and executable counterexample are in the [legacy analysis](docs/legacy-analysis.md).
 
-## Overview
+## Reproduce the results
 
-The ski rental problem is a classic online optimization problem. This work introduces an adaptive algorithm that attempts to balance rental costs with purchase decisions for two distinct items, incorporating a randomized approach and a dynamic adaptation mechanism.
+Use Python 3.12 and its standard library. From the repository root run:
 
-## Current Status
+```sh
+python3 scripts/verify_research.py
+```
 
-Our current efforts have focused on developing the algorithm and conducting extensive Monte Carlo simulations across various scenarios. These simulations are historical empirical observations for the tested scenarios; their results have not been regenerated after the current cost-accounting corrections. However, the formal theoretical proof of its competitive ratio, especially considering the complexities introduced by ceiling functions and multi-layered decision processes, has proven to be a non-trivial task.
+To replay one historical scenario after the cost-accounting fixes:
 
-## Limitations and Future Directions
+```sh
+python3 main.py --experiment AdaptiveHybridExperiment --scenario MixedScenario --seed 0
+```
 
-We recognize several limitations in the current work. The theoretical analysis presented herein is based on simplified models and specific scenarios, and its direct applicability to all possible inputs is still under investigation. The discrepancy between theoretical lower bounds and simulation results highlights areas where our understanding could be refined.
+The report is written to `logs/`. The four [reproduced estimates](docs/legacy-experiments.md) give the parameters and replay commands. These estimate the expected cost on four fixed inputs. The analytical counterexample addresses the worst case across inputs.
 
-Future work will primarily focus on:
-
-*   **Rigorous Theoretical Proofs:** Exploring advanced mathematical techniques to establish a general competitive ratio for the algorithm.
-*   **Enhanced Adaptive Strategies:** Investigating more sophisticated dynamic adaptation mechanisms, potentially incorporating machine learning, to allow the algorithm to respond more effectively to real-time conditions.
-*   **Model Extension:** Expanding the problem scope to include a larger number of items, dynamic costs, or stochastic demand patterns.
-*   **Comparative Analysis:** Benchmarking the algorithm against other state-of-the-art solutions in similar online optimization problems.
-
-We believe this project lays a foundational step for further research in adaptive online algorithms, and we are committed to addressing the identified challenges in subsequent investigations.
+Older reports, plots and CSVs are preserved for comparison. See [maintenance and validation](MAINTENANCE.md) for the scope of each check.

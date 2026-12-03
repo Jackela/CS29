@@ -2,20 +2,10 @@ import argparse
 import logging
 import sys
 from pathlib import Path
-from typing import Optional
 
 from config_manager import ConfigManager
 from experiments import run_alpha_sweep_experiment, run_adaptive_hybrid_experiment
 
-# Configure logging for better debugging and monitoring
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.StreamHandler(sys.stdout),
-        logging.FileHandler('ski_rental_experiments.log')
-    ]
-)
 logger = logging.getLogger(__name__)
 
 def main() -> None:
@@ -58,6 +48,17 @@ def main() -> None:
         default='config.ini',
         help='Configuration file path (default: config.ini)'
     )
+    parser.add_argument(
+        '--seed',
+        type=int,
+        help='Random seed for replaying the experiment.'
+    )
+    parser.add_argument(
+        '--output-dir',
+        type=Path,
+        default=Path('logs'),
+        help='Directory for Markdown reports (default: logs). Use a new directory to keep earlier runs.'
+    )
     
     parser.add_argument(
         '--verbose', '-v',
@@ -65,11 +66,7 @@ def main() -> None:
         help='Enable verbose logging output'
     )
     
-    try:
-        args = parser.parse_args()
-    except SystemExit as e:
-        logger.error(f"Argument parsing failed: {e}")
-        raise
+    args = parser.parse_args()
 
     # Configure logging level based on verbose flag
     if args.verbose:
@@ -99,12 +96,16 @@ def main() -> None:
                 
             logger.info(f"Running adaptive hybrid experiment with scenario: {args.scenario}")
             params = config_manager.get_scenario_parameters(args.scenario)
-            run_adaptive_hybrid_experiment(params, args.scenario)
+            run_adaptive_hybrid_experiment(
+                params, args.scenario, seed=args.seed, output_dir=args.output_dir
+            )
             
         elif args.experiment in ['AdversarialScenario', 'IndependentPurchaseScenario']:
             logger.info(f"Running alpha sweep experiment: {args.experiment}")
             params = config_manager.get_scenario_parameters(args.experiment)
-            run_alpha_sweep_experiment(params, args.experiment)
+            run_alpha_sweep_experiment(
+                params, args.experiment, seed=args.seed, output_dir=args.output_dir
+            )
             
         else:
             logger.error(f"Unknown experiment type: {args.experiment}")
@@ -114,6 +115,9 @@ def main() -> None:
         
     except FileNotFoundError as e:
         logger.error(f"File not found: {e}")
+        sys.exit(1)
+    except OSError as e:
+        logger.error(f"Output error: {e}")
         sys.exit(1)
         
     except ValueError as e:

@@ -1,21 +1,14 @@
-# Research maintenance
+# Maintenance and validation
 
-Markdown is the editable research record. Python source and tests define executable behavior; historical CSVs, figures and reports are retained as historical evidence, not current validation.
+Run `python3 scripts/verify_research.py` from a checkout with Python 3.12. It runs the full unit suite and prints a JSON summary. The workflow runs the same command for pull requests and pushes to `main`.
 
-## Offline validation
+## Reading the evidence
 
-```bash
-python3 scripts/verify_research.py
-```
+- The [counterexample](docs/legacy-analysis.md) resolves the original adaptive rule's worst-case question analytically. Regression tests exercise the cost intervals on the original implementation and compare its actions on inputs with identical demand through day two.
+- The verifier compares the offline implementation with the minimum of bundle purchase and the sum of the best individual choices. It also checks repeatability, finite costs and the offline lower bound for two historical classes on four price triples, 25 demand pairs and five fixed draws. These 1,000 comparisons check the implementation on a bounded grid.
+- The [replayed experiments](docs/legacy-experiments.md) give the seed, parameters, number of runs, Python version and observed outputs. When changing cost accounting or sampling, replay the affected commands into a fresh output directory before updating this table.
+- The other root-level reports, figures, CSVs and `validation_results/` preserve earlier studies. `maintenance-evidence.json` records the earlier repair in PR #1. The incomplete comprehensive validation report ended at section 2.1. Its sample-size, accuracy and confidence targets were proposed in that draft.
 
-This standard-library entry runs all unit tests, checks the offline optimum against its five explicit strategies and checks fixed-input repeatability and finite costs on a bounded integer-demand grid. It exits nonzero on a regression. The JSON result describes only that grid; it is neither a Monte Carlo study nor a general competitive-ratio proof. No model API, network or paid service is required.
+The original simulator models integer durations starting on the first day. Its `PurelyLocalAlgorithm` computes the cheaper individual alternative after learning total demand. Its guards and enhanced variants should be interpreted in the context of the information they receive. Fractional durations and historical statistical claims fall outside the current checks.
 
-## Research status and next work
-
-The general competitive-ratio proof is incomplete. Existing methods use total demands in decision costs and guards; their status as online algorithms therefore still requires analysis of what information is available at each decision. `PurelyLocalAlgorithm` uses `min(duration, price)` and should not be treated as a verified online policy. Fractional-duration behavior is outside the integer-demand verification scope.
-
-The previous comprehensive report stopped at section 2.1. Its listed sample size, confidence intervals and accuracy targets were claims in an unfinished draft; this repair does not supply missing runs or prove their statistical validity.
-
-Fixed random input in the correlated implementation was ignored, and hybrid individual purchases omitted past rent of the other item while counting an extra future rental day. Both implementation defects are corrected with regression checks. Existing numeric results have not been regenerated after these fixes and must not be cited as current candidate results. Preserve these historical artifacts until a separately scoped reproducible experiment is run.
-
-For further work, record input assumptions, seed, source revision, commands, actual outputs and remaining theoretical gaps in Markdown with machine-readable JSON alongside it. Keep simulation, bounded implementation checks and mathematical proof as distinct evidence.
+Open changes against `main` and run the verifier before submitting. The `research` job uses read-only repository contents. Dependabot checks the action pins weekly. Keep historical outputs intact and record new results under distinct names, with the code revision or a source link that identifies the implementation.

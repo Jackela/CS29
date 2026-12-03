@@ -1,5 +1,7 @@
 # Enhanced Final Report: CS29 Ski Rental Algorithm Systematic Improvement
 
+> Historical report. Its simulations and proposed bounds describe earlier implementations. The legacy adaptive rule has an unbounded worst-case ratio. See the [counterexample](docs/legacy-analysis.md) and the [current project results](README.md).
+
 ## Executive Summary
 
 This report documents a systematic improvement initiative for the CS29 Adaptive Hybrid Random Algorithm project, following a structured machine learning improvement framework. The project addressed critical theoretical-practical gaps in online algorithm analysis, specifically targeting the discrepancy between theoretical competitive ratio bounds (~0.249) and empirical performance (~1.13).

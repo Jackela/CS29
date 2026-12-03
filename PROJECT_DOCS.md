@@ -1,5 +1,7 @@
 # Project Documentation: Adaptive Hybrid Random Algorithm for Ski Rental Problem
 
+> Historical report. Its simulations and proposed bounds describe earlier implementations. The legacy adaptive rule has an unbounded worst-case ratio. See the [counterexample](docs/legacy-analysis.md) and the [current project results](README.md).
+
 ## 1. Project Overview
 
 This document details the theoretical analysis and challenges encountered during the development of the Adaptive Hybrid Random Algorithm (HybridRandomAlg) for the two-level ski rental problem. The project aims to provide an efficient and robust online solution, exploring design principles that lay a foundation for future research in online decision-making algorithms. While empirical evidence strongly supports the algorithm's performance, a rigorous theoretical proof for its general competitive ratio remains a core challenge.
