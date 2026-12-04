@@ -43,8 +43,13 @@ if __name__ == "__main__":
         cwd=ROOT,
         check=True,
     )
+    subprocess.run(
+        [sys.executable, "scripts/check_shared_threshold.py"],
+        cwd=ROOT, stdout=sys.stderr, check=True,
+    )
     print(json.dumps({
         "status": "passed",
         "legacy_fixed_input_checks": check_legacy_grid(),
         "legacy_counterexample": "docs/legacy-analysis.md",
+        "online_evidence": "docs/shared-threshold-results.json",
     }, indent=2))

@@ -1,0 +1,454 @@
+{
+  "status": "passed",
+  "price_order": [
+    "first_item",
+    "second_item",
+    "bundle"
+  ],
+  "deterministic_ratio_bound": 3,
+  "zero_demand": "Both costs are zero. Ratios are undefined and omitted from maxima.",
+  "request_blocks": "Concatenate each block's pattern the stated number of times, in order.",
+  "rounding": "Decimals are shown to 12 places. All bound checks use exact integers.",
+  "hand_traces_at_threshold_one": [
+    {
+      "prices": [
+        3,
+        5,
+        4
+      ],
+      "requests": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "actions": [
+        "rent",
+        "rent",
+        "buy_item",
+        "buy_bundle",
+        "covered"
+      ],
+      "optimum": 4,
+      "cost": 9
+    },
+    {
+      "prices": [
+        2,
+        6,
+        7
+      ],
+      "requests": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "actions": [
+        "rent",
+        "rent",
+        "rent",
+        "rent",
+        "rent",
+        "rent",
+        "buy_bundle"
+      ],
+      "optimum": 7,
+      "cost": 13
+    },
+    {
+      "prices": [
+        2,
+        3,
+        7
+      ],
+      "requests": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "actions": [
+        "rent",
+        "buy_item",
+        "rent",
+        "rent",
+        "buy_item",
+        "covered",
+        "covered"
+      ],
+      "optimum": 5,
+      "cost": 8
+    }
+  ],
+  "exhaustive_checks": {
+    "grid_size": 4,
+    "expected_ratio_bound": "2.661663286004",
+    "price_grid_inclusive": {
+      "first_item": [
+        1,
+        4
+      ],
+      "second_item": [
+        1,
+        4
+      ],
+      "bundle": [
+        1,
+        6
+      ]
+    },
+    "additional_price_triples": [
+      [
+        2,
+        6,
+        7
+      ],
+      [
+        6,
+        2,
+        7
+      ]
+    ],
+    "maximum_request_count": 7,
+    "price_triples": 98,
+    "price_and_trace_pairs_checked": 24990,
+    "fixed_threshold_replays": 99960,
+    "zero_demand": 98,
+    "one_item_requested": 1372,
+    "both_items_requested": 23520,
+    "maximum_deterministic_ratio": {
+      "ratio": "2.571428571429",
+      "prices": [
+        2,
+        6,
+        7
+      ],
+      "requests": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    "maximum_expected_ratio": {
+      "ratio": "2.315039119096",
+      "prices": [
+        2,
+        6,
+        7
+      ],
+      "requests": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    }
+  },
+  "default_grid_checks": {
+    "grid_size": 1024,
+    "expected_ratio_bound": "2.541972280679",
+    "fixed_threshold_replays": 11264,
+    "traces": {
+      "zero_demand": {
+        "prices": [
+          2,
+          6,
+          7
+        ],
+        "request_blocks": [],
+        "request_count": 0,
+        "optimum": 0,
+        "deterministic_cost": 0,
+        "deterministic_ratio": null,
+        "expected_cost": "0.000000000000",
+        "expected_ratio": null
+      },
+      "hand_trace_1": {
+        "prices": [
+          3,
+          5,
+          4
+        ],
+        "request_blocks": [
+          {
+            "pattern": [
+              1,
+              1,
+              1,
+              2,
+              2
+            ],
+            "repeat": 1
+          }
+        ],
+        "request_count": 5,
+        "optimum": 4,
+        "deterministic_cost": 9,
+        "deterministic_ratio": "2.250000000000",
+        "expected_cost": "8.111569596862",
+        "expected_ratio": "2.027892399215"
+      },
+      "hand_trace_2": {
+        "prices": [
+          2,
+          6,
+          7
+        ],
+        "request_blocks": [
+          {
+            "pattern": [
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "repeat": 1
+          }
+        ],
+        "request_count": 7,
+        "optimum": 7,
+        "deterministic_cost": 13,
+        "deterministic_ratio": "1.857142857143",
+        "expected_cost": "10.940755703771",
+        "expected_ratio": "1.562965100539"
+      },
+      "hand_trace_3": {
+        "prices": [
+          2,
+          3,
+          7
+        ],
+        "request_blocks": [
+          {
+            "pattern": [
+              1,
+              1,
+              2,
+              2,
+              2,
+              1,
+              2
+            ],
+            "repeat": 1
+          }
+        ],
+        "request_count": 7,
+        "optimum": 5,
+        "deterministic_cost": 8,
+        "deterministic_ratio": "1.600000000000",
+        "expected_cost": "6.673731079747",
+        "expected_ratio": "1.334746215949"
+      },
+      "legacy_demand_8": {
+        "prices": [
+          2,
+          6,
+          7
+        ],
+        "request_blocks": [
+          {
+            "pattern": [
+              1,
+              2
+            ],
+            "repeat": 5
+          },
+          {
+            "pattern": [
+              2
+            ],
+            "repeat": 3
+          }
+        ],
+        "request_count": 13,
+        "optimum": 7,
+        "deterministic_cost": 14,
+        "deterministic_ratio": "2.000000000000",
+        "expected_cost": "11.763099584473",
+        "expected_ratio": "1.680442797782"
+      },
+      "legacy_demand_100": {
+        "prices": [
+          2,
+          6,
+          7
+        ],
+        "request_blocks": [
+          {
+            "pattern": [
+              1,
+              2
+            ],
+            "repeat": 5
+          },
+          {
+            "pattern": [
+              2
+            ],
+            "repeat": 95
+          }
+        ],
+        "request_count": 105,
+        "optimum": 7,
+        "deterministic_cost": 14,
+        "deterministic_ratio": "2.000000000000",
+        "expected_cost": "11.763099584473",
+        "expected_ratio": "1.680442797782"
+      },
+      "legacy_demand_1000": {
+        "prices": [
+          2,
+          6,
+          7
+        ],
+        "request_blocks": [
+          {
+            "pattern": [
+              1,
+              2
+            ],
+            "repeat": 5
+          },
+          {
+            "pattern": [
+              2
+            ],
+            "repeat": 995
+          }
+        ],
+        "request_count": 1005,
+        "optimum": 7,
+        "deterministic_cost": 14,
+        "deterministic_ratio": "2.000000000000",
+        "expected_cost": "11.763099584473",
+        "expected_ratio": "1.680442797782"
+      },
+      "approaching_bound_3": {
+        "prices": [
+          2,
+          2,
+          3
+        ],
+        "request_blocks": [
+          {
+            "pattern": [
+              1
+            ],
+            "repeat": 2
+          },
+          {
+            "pattern": [
+              2
+            ],
+            "repeat": 1
+          }
+        ],
+        "request_count": 3,
+        "optimum": 3,
+        "deterministic_cost": 6,
+        "deterministic_ratio": "2.000000000000",
+        "expected_cost": "5.562161482885",
+        "expected_ratio": "1.854053827628"
+      },
+      "approaching_bound_30": {
+        "prices": [
+          29,
+          29,
+          30
+        ],
+        "request_blocks": [
+          {
+            "pattern": [
+              1
+            ],
+            "repeat": 29
+          },
+          {
+            "pattern": [
+              2
+            ],
+            "repeat": 1
+          }
+        ],
+        "request_count": 30,
+        "optimum": 30,
+        "deterministic_cost": 87,
+        "deterministic_ratio": "2.900000000000",
+        "expected_cost": "74.215210233365",
+        "expected_ratio": "2.473840341112"
+      },
+      "approaching_bound_300": {
+        "prices": [
+          299,
+          299,
+          300
+        ],
+        "request_blocks": [
+          {
+            "pattern": [
+              1
+            ],
+            "repeat": 299
+          },
+          {
+            "pattern": [
+              2
+            ],
+            "repeat": 1
+          }
+        ],
+        "request_count": 300,
+        "optimum": 300,
+        "deterministic_cost": 897,
+        "deterministic_ratio": "2.990000000000",
+        "expected_cost": "760.548901877803",
+        "expected_ratio": "2.535163006259"
+      },
+      "approaching_bound_1025": {
+        "prices": [
+          1024,
+          1024,
+          1025
+        ],
+        "request_blocks": [
+          {
+            "pattern": [
+              1
+            ],
+            "repeat": 1024
+          },
+          {
+            "pattern": [
+              2
+            ],
+            "repeat": 1
+          }
+        ],
+        "request_count": 1025,
+        "optimum": 1025,
+        "deterministic_cost": 3072,
+        "deterministic_ratio": "2.997073170732",
+        "expected_cost": "2602.979615415141",
+        "expected_ratio": "2.539492307722"
+      }
+    }
+  }
+}
