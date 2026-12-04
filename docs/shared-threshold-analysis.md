@@ -112,6 +112,17 @@ $$
 
 The interior terms cancel because $(2M+1)p_j=2M p_{j+1}$, and $T_0=0$. For $M=1024$ this upper bound is $2.5419722806788486\,\mathrm{OPT}$ to the displayed precision. It converges to the continuous bound as $M\to\infty$.
 
+The same input family also shows tightness for each fixed grid size, including the one used by the program. As $N$ grows, its cost ratio at $x_j$ tends to $2+j/M$. Averaging over the finite grid and using the same cancellation gives
+
+$$
+\lim_{N\to\infty}\frac{\mathbb E[C(X)]}{N}
+=\sum_{j=1}^M p_j(2+j/M)
+=\frac{1}{M}\sum_{j=1}^M p_j\bigl((2M+1)j-2M(j-1)\bigr)
+=(2M+1)p_M=\frac{r^M}{r^M-1}.
+$$
+
+Thus the constant above is the supremum for this policy and its specified sampling distribution.
+
 ## Relation to prior work
 
 The capped sum and bundle priority follow the structure of RDTSR in the equal-individual-price model of Zhang, Liu, Choi and Ji. This analysis uses unit requests and allows the two individual prices to differ, scaling each of the three purchase thresholds by the same draw. Wu, Bao and Yuan also study an equal-individual-price model. Their randomized policy fixes the individual threshold at the individual price and randomizes the bundle threshold. [Zhang et al., AAAI 2024, Section 3](https://arxiv.org/html/2402.06715#S3). [Wu, Bao and Yuan, AAAI 2021, Algorithm 3](https://ojs.aaai.org/index.php/AAAI/article/download/17429/17236).
